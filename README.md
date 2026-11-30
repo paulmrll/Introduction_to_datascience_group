@@ -12,7 +12,7 @@ weather data from Estonian weather stations (1991-2026).
 ## Data
 - `data_rain.csv`: daily precipitation per station
 - `data_temperature.csv`: daily temperature per station
-Source: [add source, e.g. Estonian Environment Agency open weather data]
+Source: https://www.ilmateenistus.ee/kliima/ajaloolised-ilmaandmed/
 
 ## Files
 - `IDS2026_HW10.ipynb`: full analysis (data preparation, modelling,
