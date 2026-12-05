@@ -1,5 +1,5 @@
 from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 from sklearn.utils.class_weight import compute_sample_weight
@@ -18,6 +18,14 @@ def build_model(model_name):
             learning_rate=0.08,
             max_iter=250,
             random_state=RANDOM_STATE,
+        )
+    if model_name == "Random forest":
+        return RandomForestClassifier(
+            n_estimators=200,
+            max_depth=10,
+            class_weight="balanced",
+            random_state=RANDOM_STATE,
+            n_jobs=-1
         )
     raise ValueError(f"Unknown model: {model_name}")
 

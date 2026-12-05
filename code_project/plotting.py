@@ -1,6 +1,6 @@
 import os
 import matplotlib.pyplot as plt
-from sklearn.metrics import precision_recall_curve, recall_score, precision_score
+from sklearn.metrics import precision_recall_curve, recall_score, precision_score, ConfusionMatrixDisplay, confusion_matrix
 
 
 def save_figure(figure_name):
@@ -80,3 +80,22 @@ def plot_feature_importance(feature_importance_series):
     plt.xlabel("Drop in average precision when the feature is shuffled")
     plt.title("Figure 6. Most useful inputs")
     save_figure("fig6_importance")
+
+
+def plot_confusion_matrix(y_true, y_pred):
+    cm = confusion_matrix(y_true, y_pred)
+
+    fig, ax = plt.subplots(figsize=(5.5, 4.5))
+    disp = ConfusionMatrixDisplay(
+        confusion_matrix=cm,
+        display_labels=["No risk", "Freezing risk"]
+    )
+    disp.plot(ax=ax, cmap="Blues", values_format="d", colorbar=False)
+
+    ax.set_title("Figure 7. Confusion Matrix (Test set)")
+    ax.set_xlabel("Predicted")
+    ax.set_ylabel("Actual")
+
+    plt.tight_layout()
+    plt.savefig("figures/fig7_confusion_matrix.pdf")
+    plt.close()

@@ -21,6 +21,10 @@ from plotting import (
     plot_yearly_risk,
     plot_errors_by_month,
     plot_feature_importance,
+    plot_confusion_matrix
+)
+from predict import(
+    predict_next_day
 )
 
 
@@ -49,7 +53,7 @@ def main():
     print(f"Split sizes -> train: {len(train_df)} | validation: {len(validation_df)} | test: {len(test_df)}")
     print(f"Risk share  -> train: {y_train.mean():.4f} | val: {y_val.mean():.4f} | test: {y_test.mean():.4f}")
 
-    candidate_models = ["Logistic regression", "Gradient boosting"]
+    candidate_models = ["Logistic regression", "Gradient boosting", "Random forest"]
 
     majority_class = int(y_train.mode()[0])
     val_baseline_preds = np.full(len(y_val), majority_class)
@@ -188,6 +192,16 @@ def main():
     plot_yearly_risk(model_df)
     plot_errors_by_month(errors_by_month_df)
     plot_feature_importance(feature_importance_series)
+    plot_confusion_matrix(y_test, test_predictions)
+
+    results = predict_next_day(
+    model=final_model,
+    latest_data=clean_weather_df,
+    feature_cols=feature_cols,
+    threshold=chosen_threshold
+    )
+
+    print(results)
 
 
 if __name__ == "__main__":
