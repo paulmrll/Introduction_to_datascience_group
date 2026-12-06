@@ -9,18 +9,44 @@ in advance, whether the next day will have conditions favouring road icing
 (temperature <= 0 °C and precipitation > 0 mm), using only previous-day
 weather data from Estonian weather stations (1991-2026).
 
+## Project Structure
+
+```text
+├── homeworks/               # Homework files
+├── code_project/           # Source code
+│   ├── figures/            # Generated figures
+│   ├── main.py             # Main script
+|   ├── ...                 # Other python script
+│   └── data                # data
+└── README.md
+```
+
 ## Data
 - `data_rain.csv`: daily precipitation per station
 - `data_temperature.csv`: daily temperature per station
 Source: https://www.ilmateenistus.ee/kliima/ajaloolised-ilmaandmed/
 
 ## Files
-- `IDS2026_HW10.ipynb`: full analysis (data preparation, modelling,
-  evaluation, graphs)
+- Homework in the folder : homeworks
 - `data_rain.csv`, `data_temperature.csv`: raw data
 - `README.md`: this file
+- Code of the project in a separate folder with all the python files and the results
+  
+## How to Run the project code
 
-## How to reproduce
+1. Open your terminal and go to the code folder:
+
+   ```bash
+   cd code_project
+   ```
+
+2. Run the project:
+
+   ```bash
+   python main.py
+   ```
+   
+## How to reproduce the homework
 1. Clone the repository and put the two CSV files in the same folder as
    the notebook.
 2. Install the requirements: `pip install pandas scikit-learn matplotlib`
@@ -29,9 +55,13 @@ Source: https://www.ilmateenistus.ee/kliima/ajaloolised-ilmaandmed/
 ## Method and main result
 We merged and cleaned the two datasets, split them by time (train: 1991-2020,
 test: 2021-2026), and compared a majority-class baseline with a balanced
-logistic regression using the previous day's temperature, precipitation
-and the month. The model reaches a recall of 0.90 on freezing-risk days
-(baseline: 0.00), with a precision of 0.38.
+logistic regression, random forest, and HistGradientBoosting using the previous day's temperature, precipitation
+and the month. The model reaches a recall of 0.8677 on freezing-risk days, with a precision of 0.511.
 
 ## Limitations
 The target is a proxy for icing conditions, not observed road ice.
+
+## Results
+
+- Once the script finishes running, you will find all generated figures in the `figures` folder.
+- You can find the prevision for the next days right after running the script at the end.
