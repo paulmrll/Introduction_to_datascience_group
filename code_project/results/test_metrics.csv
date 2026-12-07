@@ -1,0 +1,6 @@
+,Accuracy,Recall,Precision,F1,ROC AUC,Avg precision
+Baseline (majority),0.9029,0.0,0.0,0.0,0.5,0.0971
+Logistic regression (thr 0.5),0.848,0.8841,0.3789,0.5305,0.9162,0.3928
+Gradient boosting (thr 0.5),0.8423,0.9223,0.3737,0.5318,0.933,0.511
+Random forest (thr 0.5),0.837,0.9276,0.3661,0.525,0.9313,0.4999
+Gradient boosting (tuned thr 0.67),0.8677,0.8398,0.4112,0.5521,0.933,0.511
