@@ -1,3 +1,6 @@
+"""Loads, cleans, and featurizes station weather data for icing-risk modeling."""
+
+
 import pandas as pd
 
 def load_and_clean_data():

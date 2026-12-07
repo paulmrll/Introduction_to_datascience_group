@@ -1,3 +1,5 @@
+"""Builds and fits classification models for icing-risk prediction."""
+
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.preprocessing import StandardScaler
@@ -7,6 +9,7 @@ from config import RANDOM_STATE
 
 
 def build_model(model_name):
+    """Create an untrained classifier pipeline or estimator by name."""
     if model_name == "Logistic regression":
         return make_pipeline(
             StandardScaler(),
@@ -31,6 +34,7 @@ def build_model(model_name):
 
 
 def fit_model(model_name, X_features, y_target):
+    """Build and train the selected model with class balancing."""
     estimator = build_model(model_name)
     if model_name == "Gradient boosting":
         sample_weights = compute_sample_weight("balanced", y_target)

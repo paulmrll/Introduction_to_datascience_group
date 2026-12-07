@@ -1,3 +1,6 @@
+"""Predicts next-day weather risk and probabilities per station from recent observations."""
+
+
 import pandas as pd
 import numpy as np
 

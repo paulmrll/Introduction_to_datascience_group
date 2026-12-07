@@ -1,3 +1,6 @@
+"""Computes classification metrics and selects probability thresholds for target recall."""
+
+
 import numpy as np
 import pandas as pd
 from sklearn.metrics import (
@@ -13,6 +16,7 @@ from config import TARGET_RECALL
 
 
 def compute_classification_metrics(y_true, positive_proba, decision_threshold=0.5):
+    """Compute binary classification metrics and threshold-free ranking scores."""
     predicted_labels = positive_proba >= decision_threshold
     return {
         "Accuracy": accuracy_score(y_true, predicted_labels),
@@ -25,6 +29,7 @@ def compute_classification_metrics(y_true, positive_proba, decision_threshold=0.
 
 
 def select_threshold_for_recall(y_true, positive_proba, target_recall=TARGET_RECALL):
+    """Select the highest probability threshold that achieves at least `target_recall`."""
     _, recalls, thresholds = precision_recall_curve(y_true, positive_proba)
     valid_thresholds = []
     for (rec, tresh) in zip(recalls, thresholds):

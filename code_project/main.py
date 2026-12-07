@@ -1,3 +1,6 @@
+"""Runs the end-to-end icing-risk pipeline: data prep, training, evaluation, plots, and inference."""
+
+
 import os
 import numpy as np
 import pandas as pd
